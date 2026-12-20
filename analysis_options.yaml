@@ -1,0 +1,60 @@
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 100
+  trailing_commas: preserve
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    invalid_use_of_visible_for_testing_member: error
+    missing_required_param: error
+    unawaited_futures: error
+    use_build_context_synchronously: error
+  exclude:
+    - lib/l10n/generated/**
+    - build/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - .local/**
+    - dist/**
+
+linter:
+  rules:
+    always_declare_return_types: true
+    always_put_control_body_on_new_line: true
+    avoid_catching_errors: true
+    avoid_dynamic_calls: true
+    avoid_empty_else: true
+    avoid_print: true
+    avoid_redundant_argument_values: true
+    avoid_slow_async_io: true
+    avoid_void_async: true
+    cancel_subscriptions: true
+    close_sinks: true
+    collection_methods_unrelated_type: true
+    directives_ordering: true
+    discarded_futures: true
+    no_adjacent_strings_in_list: true
+    no_duplicate_case_values: true
+    no_literal_bool_comparisons: true
+    no_runtimeType_toString: true
+    only_throw_errors: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    prefer_single_quotes: true
+    sort_pub_dependencies: true
+    throw_in_finally: true
+    unawaited_futures: true
+    unnecessary_lambdas: true
+    use_build_context_synchronously: true
+    use_colored_box: true
+    use_decorated_box: true
+    use_named_constants: true
+    use_string_buffers: true
+    valid_regexps: true

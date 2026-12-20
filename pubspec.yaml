@@ -1,0 +1,44 @@
+name: open_adb_manager
+description: "Open ADB Manager is a multilingual Android app manager, APK installer and debloater for Windows, Linux and macOS."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  archive: ^4.0.7
+  desktop_drop: ^0.7.1
+  file_selector: ^1.0.4
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  lucide_icons_flutter: ^4.0.5
+  material_ui: ^1.13.0
+  path: ^1.9.1
+
+dev_dependencies:
+  analyzer: ^14.3.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  image: ^4.5.4
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/device/
+    - assets/fonts/OFL.txt
+    - assets/fonts/JetBrainsMono-OFL.txt
+    - LICENSE
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: JetBrains Mono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono.ttf

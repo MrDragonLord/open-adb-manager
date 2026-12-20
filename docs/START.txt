@@ -1,0 +1,35 @@
+Open ADB Manager
+
+Windows    OpenADBManager.exe
+Linux      ./open-adb-manager
+macOS      Open ADB Manager.app
+
+Android SDK Platform-Tools
+https://developer.android.com/tools/releases/platform-tools
+
+English
+Keep the extracted files together. Install Platform-Tools and select adb in
+Settings if needed. Enable USB debugging, connect the phone and confirm access.
+On connection, ADB runs a temporary helper to read icons and names. You can
+turn this off in Settings. An APK export does not include app data.
+
+Русский
+Распакуйте все файлы в одну папку. Установите Platform-Tools и при необходимости
+укажите путь к adb в настройках. Включите отладку по USB, подключите телефон
+и подтвердите доступ. Для чтения значков и названий через ADB запускается
+временная утилита. Её можно отключить в настройках. Экспорт APK не сохраняет
+данные приложений.
+
+Deutsch
+Lass die entpackten Dateien im selben Ordner. Installiere die Platform-Tools
+und wähle bei Bedarf adb in den Einstellungen. Aktiviere USB-Debugging, schließe
+das Telefon an und bestätige den Zugriff. ADB startet ein temporäres Hilfsprogramm
+für App-Symbole und Namen. Du kannst es in den Einstellungen deaktivieren.
+Ein APK-Export enthält keine App-Daten.
+
+Español
+Conserva juntos los archivos extraídos. Instala Platform-Tools y, si hace falta,
+elige adb en Ajustes. Activa la depuración por USB, conecta el teléfono y autoriza
+el acceso. ADB ejecuta una utilidad temporal para leer los iconos y nombres.
+Puedes desactivarla en Ajustes. El APK exportado no incluye los datos de la
+aplicación.

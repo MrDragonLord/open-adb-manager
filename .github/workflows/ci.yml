@@ -1,0 +1,113 @@
+name: Desktop
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux
+          - os: windows-2025
+            target: windows
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libgles2 libegl1 xvfb xauth desktop-file-utils
+
+      - name: Check packaging scripts
+        if: runner.os == 'Linux'
+        run: |
+          shellcheck .githooks/pre-commit tool/package_*.sh tool/macos/compilers.sh
+          shfmt -i 2 -ci -d tool/package_*.sh tool/macos/compilers.sh
+          pipx run --spec ruff==0.14.10 ruff check tool/macos
+          pipx run --spec ruff==0.14.10 ruff format --check tool/macos
+          swift-format lint --strict --recursive macos/xtool
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: Resolve locked packages and generate translations
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Check Java formatting and reproduce the device reader
+        if: runner.os == 'Linux'
+        env:
+          CATALOG_PLATFORM: android-36.1
+          CATALOG_BUILD_TOOLS: 37.0.0
+        run: |
+          jar="$RUNNER_TEMP/google-java-format.jar"
+          curl -fsSL --retry 3 -o "$jar" \
+            https://repo.maven.apache.org/maven2/com/google/googlejavaformat/google-java-format/1.28.0/google-java-format-1.28.0-all-deps.jar
+          echo "32342e7c1b4600f80df3471da46aee8012d3e1445d5ea1be1fb71289b07cc735  $jar" | sha256sum --check
+          java -jar "$jar" --dry-run --set-exit-if-changed device/src/org/openadb/manager/Catalog.java
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;$CATALOG_PLATFORM" "build-tools;$CATALOG_BUILD_TOOLS"
+          dart run tool/build_catalog.dart
+          git diff --exit-code -- assets/device/catalog.dex
+
+      - name: Check formatting and blank lines
+        run: dart run tool/format.dart --check
+
+      - name: Analyze
+        run: flutter analyze --no-pub --fatal-infos
+
+      - name: Test
+        run: flutter test --no-pub
+
+      - name: Build Windows or Linux
+        run: flutter build ${{ matrix.target }} --release --no-pub
+
+      - name: Smoke test and package Linux
+        if: runner.os == 'Linux'
+        run: |
+          bundle=build/linux/x64/release/bundle
+          rc=0
+          timeout 10s xvfb-run -a "$bundle/open-adb-manager" || rc=$?
+          test "$rc" = 124
+          desktop-file-validate linux/packaging/org.openadb.manager.desktop
+          bash tool/package_linux.sh
+
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tool/package_windows.ps1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: open-adb-manager-${{ matrix.target }}
+          path: dist/open-adb-manager-*
+          if-no-files-found: error

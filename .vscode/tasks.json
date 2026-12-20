@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Format Dart and insert blank lines",
+      "type": "dart",
+      "command": "dart",
+      "args": ["run", "tool/format.dart"],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

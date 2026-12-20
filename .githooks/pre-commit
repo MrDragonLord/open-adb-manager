@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+dart="$(git config --local --get openadb.dart || printf dart)"
+"$dart" run tool/format.dart --check
+"$dart" analyze --fatal-infos

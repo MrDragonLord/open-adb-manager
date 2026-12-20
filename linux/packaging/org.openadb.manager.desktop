@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Open ADB Manager
+Comment=Manage Android apps over USB and Wi-Fi
+Comment[de]=Android-Apps über USB und WLAN verwalten
+Comment[es]=Gestiona aplicaciones de Android por USB y Wi-Fi
+Comment[ru]=Управление приложениями Android по USB и Wi-Fi
+Exec=open-adb-manager
+TryExec=open-adb-manager
+Icon=org.openadb.manager
+Terminal=false
+StartupWMClass=org.openadb.manager
+Categories=Utility;
+Keywords=Android;ADB;APK;Debloat;Logcat;
