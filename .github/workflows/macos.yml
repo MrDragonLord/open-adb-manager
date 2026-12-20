@@ -30,10 +30,13 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Add Swift tools to PATH
+        run: echo "$SWIFT_PATH" >> "$GITHUB_PATH"
+
       - name: Check the Linux toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y cpio libncurses6 unzip zip
+          sudo apt-get install -y cpio libncurses6 shellcheck unzip zip
           swift --version
           swift-format --version
           shellcheck tool/macos/compilers.sh tool/package_macos.sh
