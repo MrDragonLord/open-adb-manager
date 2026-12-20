@@ -80,6 +80,9 @@ fetch_tool buildtools/sysroot/linux sysroot fuchsia/third_party/sysroot/linux \
   dCkoVcYlgGIP_pmR61ZMIrSDgdrV81BtxcPeTRuyqlUC \
   74292855c62580620ffe9991eb564c22b48381dad5f3506dc5c3de4d1bb2aa55
 
+# A sparse Git checkout skips gclient, which normally writes the GN
+# argument declared in the pinned SDK's DEPS file.
+printf 'build_devtools_from_source = false\n' >build/config/gclient_args.gni
 python3 tools/generate_sdk_version_file.py
 
 # Build the precompiler for a Linux host with the desktop macOS VM ABI.
